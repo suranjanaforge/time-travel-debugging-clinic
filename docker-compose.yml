@@ -1,0 +1,12 @@
+
+services:
+  loan-debugger:
+    build: .
+    container_name: loan-debugger
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_PATH: /app/data/checkpoints.db
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
